@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — DriveVue</title>
+  <meta name="description" content="Privacy Policy for DriveVue Android TV and DriveVue Companion." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand"><span>DRIVE<span class="brand-accent">VUE</span></span></a>
+      <nav class="nav-links" data-nav-links>
+        <a href="index.html">Home</a>
+        <a href="privacy.html" class="active">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+      <div class="header-actions">
+        <a href="https://github.com/Ganeshkatam/driveVue" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">GitHub</a>
+        <button type="button" class="mobile-menu-btn" data-menu-toggle aria-expanded="false">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="doc-page">
+    <div class="container">
+      <article class="doc-card">
+        <span class="pill">Effective Date: December 11, 2026</span>
+        <h1>DriveVue Privacy Policy</h1>
+        <p>
+          DriveVue ("the Application") is a serverless personal media client for Android TV (<code>com.drivevue.tv</code>) paired with an Android phone companion (<code>com.drivevue.companion</code>).
+          <strong>DriveVue does not operate any developer-owned backend server, database, analytics tracker, ad SDK, or media relay.</strong>
+        </p>
+
+        <h2>1. Data Accessed &amp; Purpose</h2>
+        <p><strong>Google Account &amp; Google Drive (<code>https://www.googleapis.com/auth/drive.readonly</code>)</strong></p>
+        <ul>
+          <li>Used strictly on your own devices to list video files across your My Drive and authorized Shared Drives and stream media bytes directly from Google Drive to Media3 on your TV.</li>
+          <li>DriveVue requests read-only Drive access and never modifies, renames, uploads, or deletes any file in your Google Drive.</li>
+          <li>Basic account profile metadata (account ID, email address, display name) is shown only inside TV pairing and Settings screens so you know which account is connected.</li>
+        </ul>
+
+        <p><strong>TMDB Movie Metadata API</strong></p>
+        <ul>
+          <li>Only cleaned movie titles and optional release years parsed from video filenames (for example, <code>"Dune"</code> and <code>2021</code>) are sent to TMDB to fetch posters, backdrops, synopses, and genre labels.</li>
+          <li>Google Drive file IDs, folder paths, email addresses, and Google OAuth tokens are never sent to TMDB.</li>
+        </ul>
+
+        <h2>2. Local Encryption, Pairing &amp; Caching</h2>
+        <ul>
+          <li><strong>OAuth Tokens:</strong> Encrypted on-device using AES-256-GCM backed by Android Keystore key management. Access tokens are never embedded in QR codes, URLs, or logs.</li>
+          <li><strong>Local Wi-Fi Pairing:</strong> Phone-to-TV credential handoff occurs directly on your local LAN using a short-lived 256-bit session key, AES-256-GCM with <code>sessionId</code> AAD binding, HMAC-SHA256 verification, 5-minute expiry, and nonce replay defense.</li>
+          <li><strong>Room &amp; Artwork Cache:</strong> Discovered video metadata, TMDB artwork (64 MiB Coil 3 disk cache), and playback resume timestamps remain stored locally on your TV.</li>
+        </ul>
+
+        <h2>3. Data Sharing &amp; External Services</h2>
+        <p>DriveVue does not sell, rent, or share user data with developers, advertisers, or third parties. Direct HTTPS traffic goes solely between your devices and:</p>
+        <ul>
+          <li>Google OAuth (<code>accounts.google.com</code>, <code>oauth2.googleapis.com</code>)</li>
+          <li>Google Drive API v3 (<code>www.googleapis.com/drive/v3/</code>)</li>
+          <li>The Movie Database (<code>api.themoviedb.org</code>, <code>image.tmdb.org</code>)</li>
+        </ul>
+
+        <h2>4. Revocation &amp; Deleting Local Data</h2>
+        <ul>
+          <li>Open <strong>Settings &amp; Account → Disconnect Google Account</strong> inside DriveVue TV to revoke OAuth tokens with Google, cancel scheduled background sync, destroy Keystore keys, and clear all local Room tables.</li>
+          <li>You may also revoke access anytime from <strong>Google Account → Security → Third-party apps &amp; services</strong>.</li>
+        </ul>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>DRIVE<span class="brand-accent">VUE</span></strong> · Serverless Personal Cloud Cinema</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="https://github.com/Ganeshkatam/driveVue" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
