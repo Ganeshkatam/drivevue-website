@@ -3,204 +3,243 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DriveVue — Serverless Personal Cloud Cinema for Android TV</title>
-  <meta name="description" content="Stream your personal Google Drive movie library on Android TV with Compose for TV, automatic TMDB metadata, Media3 direct Range playback, offline browsing, and zero backend servers." />
+  <title>DriveVue — Watch Your Google Drive Movies on Android TV</title>
+  <meta name="description" content="Connect your Google Drive library to Android TV with read-only OAuth, automatic movie posters, subtitle support, and offline browsing." />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="index.html" class="brand" aria-label="DriveVue Home">
-        <span>DRIVE<span class="brand-accent">VUE</span></span>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="index.html" class="wordmark" aria-label="DriveVue">
+        <img src="assets/favicon.svg" alt="" class="wordmark-mark" />
+        <span>DriveVue</span>
       </a>
 
-      <nav class="nav-links" data-nav-links>
-        <a href="#features">Features</a>
-        <a href="#how-it-works">How Pairing Works</a>
-        <a href="#security">Security</a>
-        <a href="#architecture">Tech Stack</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms</a>
+      <nav class="nav" data-nav>
+        <a href="#pairing">Pairing</a>
+        <a href="#library">Organization</a>
+        <a href="#faq">FAQ</a>
+        <a href="privacy.html">Privacy</a>
       </nav>
 
-      <div class="header-actions">
-        <a href="https://github.com/Ganeshkatam/driveVue" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">GitHub Repo</a>
-        <button type="button" class="mobile-menu-btn" data-menu-toggle aria-expanded="false">Menu</button>
+      <div class="nav-right">
+        <a href="https://github.com/Ganeshkatam/driveVue" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-compact">Source on GitHub</a>
+        <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false">Menu</button>
       </div>
     </div>
   </header>
 
   <main>
     <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="pill">Serverless BYOS · Android TV + Companion</span>
-          <h1>Your Google Drive, transformed into a cinema-grade Android TV app.</h1>
+      <div class="wrap">
+        <div class="hero-head">
+          <span class="kicker">Android TV &amp; Companion Phone App</span>
+          <h1>Your Google Drive movies, ready on the TV.</h1>
           <p>
-            DriveVue connects directly to your personal Google Drive library using read-only OAuth,
-            enriches filenames automatically with TMDB posters and genres, and streams directly via AndroidX Media3—without any developer-operated server or database.
+            Link your Google Drive once using your phone, let DriveVue match posters and movie details from your filenames, and stream straight to Android TV without setting up a home server.
           </p>
-          <div class="hero-cta">
-            <a href="https://github.com/Ganeshkatam/driveVue" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Explore Source on GitHub</a>
-            <a href="#how-it-works" class="btn btn-secondary">See How It Works</a>
-          </div>
-          <div class="hero-metrics">
-            <div>
-              <span class="metric-value">0 Servers</span>
-              <span class="metric-label">Pure on-device BYOS</span>
-            </div>
-            <div>
-              <span class="metric-value">drive.readonly</span>
-              <span class="metric-label">Least-privilege Google scope</span>
-            </div>
-            <div>
-              <span class="metric-value">Media3 + Range</span>
-              <span class="metric-label">Audio, subtitles &amp; resume</span>
-            </div>
-            <div>
-              <span class="metric-value">AES-256-GCM</span>
-              <span class="metric-label">Keystore + LAN QR pairing</span>
-            </div>
+          <div class="hero-actions">
+            <a href="https://github.com/Ganeshkatam/driveVue" target="_blank" rel="noopener noreferrer" class="btn btn-accent">Get Source on GitHub</a>
+            <a href="#pairing" class="btn btn-ghost">How Setup Works</a>
           </div>
         </div>
 
-        <div class="tv-showcase" aria-label="Interactive DriveVue TV Interface Preview">
-          <div class="tv-tabs" role="tablist">
-            <button type="button" class="tv-tab active" data-tv-tab="home" role="tab" aria-selected="true">Home Carousels</button>
-            <button type="button" class="tv-tab" data-tv-tab="details" role="tab" aria-selected="false">Details &amp; Fix Match</button>
-            <button type="button" class="tv-tab" data-tv-tab="player" role="tab" aria-selected="false">Media3 HUD</button>
-            <button type="button" class="tv-tab" data-tv-tab="pairing" role="tab" aria-selected="false">QR Pairing</button>
-          </div>
+        <div class="tv-frame" aria-label="Interactive Android TV interface preview">
+          <div class="tv-viewport">
+            <div class="tv-stage" id="tv-stage" style="background: linear-gradient(105deg, rgba(9,9,11,0.96) 28%, rgba(164,74,34,0.45) 100%);">
+              <div class="tv-stage-nav">
+                <strong style="color:#ffffff; letter-spacing:-0.01em;">DriveVue</strong>
+                <div class="tv-stage-nav-links">
+                  <span class="current">Home</span>
+                  <span>Search</span>
+                  <span>Settings</span>
+                </div>
+              </div>
 
-          <div class="tv-screen">
-            <!-- Panel 1: Home -->
-            <div class="tv-panel active" data-tv-panel="home">
-              <div class="tv-topbar">
-                <strong>DRIVE<span class="brand-accent">VUE</span></strong>
-                <div style="display:flex; gap:8px;">
-                  <span class="badge">Search</span>
-                  <span class="badge">Rescan</span>
-                  <span class="badge">Settings</span>
+              <div class="tv-stage-body">
+                <div class="tv-meta" id="tv-meta">
+                  <span>2021</span>
+                  <span>2h 35m</span>
+                  <span>TMDB 7.8</span>
+                  <span>MKV · 1080p</span>
                 </div>
-              </div>
-              <div class="tv-hero-card">
-                <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
-                  <span class="badge">2021</span>
-                  <span class="badge">2h 35m</span>
-                  <span class="badge badge-gold">★ 8.0</span>
-                  <span class="badge">1080p</span>
-                  <span class="badge">MKV</span>
-                </div>
-                <h3>Dune</h3>
-                <p>Paul Atreides leads nomadic tribes in a battle to control the desert planet Arrakis.</p>
-                <div style="display:flex; gap:10px;">
-                  <span class="btn btn-primary btn-sm">Resume 42:10</span>
-                  <span class="btn btn-secondary btn-sm">More Info</span>
-                </div>
-              </div>
-              <div class="poster-strip">
-                <div class="poster-tile focused">
-                  <strong>Dune</strong><br />
-                  <small style="color:var(--text-muted)">Sci-Fi · 42:10</small>
-                  <div class="progress-track"><div class="progress-fill" style="width:35%"></div></div>
-                </div>
-                <div class="poster-tile">
-                  <strong>Arrival</strong><br />
-                  <small style="color:var(--text-muted)">2016 · 1080p</small>
-                </div>
-                <div class="poster-tile">
-                  <strong>Blade Runner</strong><br />
-                  <small style="color:var(--text-muted)">1982 · MKV</small>
-                </div>
-                <div class="poster-tile">
-                  <strong>Interstellar</strong><br />
-                  <small style="color:var(--text-muted)">2014 · 4K</small>
-                </div>
-              </div>
-            </div>
-
-            <!-- Panel 2: Details -->
-            <div class="tv-panel" data-tv-panel="details">
-              <div class="tv-topbar">
-                <span class="badge">← Back</span>
-                <span class="badge badge-green">Manual Match · 100%</span>
-              </div>
-              <div class="tv-split">
-                <div class="poster-box">
-                  <span class="badge" style="margin-bottom:8px;">1080p</span>
-                  Arrival
-                </div>
-                <div>
-                  <h3 style="margin:0 0 6px;">Arrival (2016)</h3>
-                  <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
-                    <span class="badge">Sci-Fi</span>
-                    <span class="badge">Mystery</span>
-                    <span class="badge">MKV</span>
-                    <span class="badge">x265</span>
-                    <span class="badge">3.42 GB</span>
-                  </div>
-                  <p style="margin:0 0 12px; font-size:0.84rem; color:var(--text-secondary);">
-                    Parsed cleanly from <code>Arrival.2016.1080p.BluRay.x265.mkv</code>. Wrong match? Open <strong>Fix Match</strong> directly with your TV D-pad to pick any TMDB candidate.
-                  </p>
-                  <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                    <span class="btn btn-primary btn-sm">Play</span>
-                    <span class="btn btn-secondary btn-sm">Fix Match</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Panel 3: Player -->
-            <div class="tv-panel" data-tv-panel="player">
-              <div class="tv-topbar">
-                <strong>Interstellar · Direct Drive Stream</strong>
-                <span class="badge badge-green">HTTP 206 Range</span>
-              </div>
-              <div style="text-align:center; padding:18px 0;">
-                <span class="badge badge-gold">Direct Authenticated OkHttpDataSource</span>
-                <p style="margin:10px auto 0; max-width:44ch; font-size:0.86rem; color:var(--text-secondary);">
-                  Supports MP4, MKV, and device-supported AVI containers, multi-track audio switching, embedded subtitle rendering, playback speed, and automatic resume.
+                <h2 id="tv-title">Dune</h2>
+                <p id="tv-summary">
+                  Paul Atreides travels with his noble family to Arrakis, the most dangerous desert planet in the universe.
                 </p>
+                <div class="tv-stage-actions">
+                  <span class="tv-play-btn" id="tv-cta">Resume 42:10</span>
+                  <span class="tv-info-btn">More Info</span>
+                </div>
               </div>
+            </div>
+
+            <div class="tv-rail">
+              <div class="tv-rail-header">
+                <h3>Your Google Drive Library</h3>
+                <span class="tv-rail-hint">Click any poster to preview</span>
+              </div>
+
+              <div class="poster-row">
+                <button type="button" class="poster-btn is-active" data-movie-id="dune">
+                  <div class="poster-art">
+                    <svg viewBox="0 0 160 240" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="g-dune" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#c2632d" />
+                          <stop offset="65%" stop-color="#3c1b12" />
+                          <stop offset="100%" stop-color="#0b090a" />
+                        </linearGradient>
+                      </defs>
+                      <rect width="160" height="240" fill="url(#g-dune)" />
+                      <circle cx="80" cy="74" r="30" fill="#f3b06b" opacity="0.85" />
+                      <path d="M0 168 Q65 130 160 158 L160 240 L0 240 Z" fill="#1b0e0b" />
+                      <path d="M0 192 Q95 162 160 190 L160 240 L0 240 Z" fill="#090708" />
+                      <text x="14" y="222" fill="#f4f4f5" font-family="sans-serif" font-size="18" font-weight="800" letter-spacing="3">DUNE</text>
+                    </svg>
+                    <div class="poster-progress"><span style="width: 34%;"></span></div>
+                  </div>
+                  <div class="poster-caption">Dune</div>
+                </button>
+
+                <button type="button" class="poster-btn" data-movie-id="arrival">
+                  <div class="poster-art">
+                    <svg viewBox="0 0 160 240" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="g-arr" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#4e627a" />
+                          <stop offset="70%" stop-color="#19212c" />
+                          <stop offset="100%" stop-color="#0a0b0e" />
+                        </linearGradient>
+                      </defs>
+                      <rect width="160" height="240" fill="url(#g-arr)" />
+                      <ellipse cx="80" cy="96" rx="22" ry="54" fill="#0b0d12" opacity="0.9" />
+                      <path d="M0 175 Q80 164 160 178 L160 240 L0 240 Z" fill="#0b0d12" />
+                      <text x="14" y="222" fill="#f4f4f5" font-family="sans-serif" font-size="16" font-weight="700" letter-spacing="2">ARRIVAL</text>
+                    </svg>
+                  </div>
+                  <div class="poster-caption">Arrival</div>
+                </button>
+
+                <button type="button" class="poster-btn" data-movie-id="blade-runner">
+                  <div class="poster-art">
+                    <svg viewBox="0 0 160 240" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="g-br" x1="0" y1="0" x2="1" y2="1">
+                          <stop offset="0%" stop-color="#b4422a" />
+                          <stop offset="60%" stop-color="#2c1724" />
+                          <stop offset="100%" stop-color="#09090d" />
+                        </linearGradient>
+                      </defs>
+                      <rect width="160" height="240" fill="url(#g-br)" />
+                      <rect x="26" y="40" width="108" height="120" fill="none" stroke="rgba(255,255,255,0.22)" />
+                      <path d="M52 160 L52 92 L108 92 L108 160 Z" fill="#0e0b10" opacity="0.85" />
+                      <text x="14" y="222" fill="#f4f4f5" font-family="sans-serif" font-size="13" font-weight="800" letter-spacing="1.2">BLADE RUNNER</text>
+                    </svg>
+                    <div class="poster-progress"><span style="width: 62%;"></span></div>
+                  </div>
+                  <div class="poster-caption">Blade Runner 2049</div>
+                </button>
+
+                <button type="button" class="poster-btn" data-movie-id="interstellar">
+                  <div class="poster-art">
+                    <svg viewBox="0 0 160 240" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="g-int" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#29487a" />
+                          <stop offset="65%" stop-color="#111728" />
+                          <stop offset="100%" stop-color="#08090d" />
+                        </linearGradient>
+                      </defs>
+                      <rect width="160" height="240" fill="url(#g-int)" />
+                      <circle cx="80" cy="100" r="36" fill="none" stroke="#e4b375" stroke-width="4" opacity="0.85" />
+                      <circle cx="80" cy="100" r="24" fill="#06070a" />
+                      <text x="14" y="222" fill="#f4f4f5" font-family="sans-serif" font-size="13" font-weight="800" letter-spacing="1.4">INTERSTELLAR</text>
+                    </svg>
+                  </div>
+                  <div class="poster-caption">Interstellar</div>
+                </button>
+
+                <button type="button" class="poster-btn" data-movie-id="ex-machina">
+                  <div class="poster-art">
+                    <svg viewBox="0 0 160 240" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="g-ex" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#8b2029" />
+                          <stop offset="70%" stop-color="#1b1114" />
+                          <stop offset="100%" stop-color="#09090b" />
+                        </linearGradient>
+                      </defs>
+                      <rect width="160" height="240" fill="url(#g-ex)" />
+                      <line x1="80" y1="24" x2="80" y2="180" stroke="rgba(255,255,255,0.28)" stroke-width="2" />
+                      <circle cx="80" cy="96" r="26" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2" />
+                      <text x="14" y="222" fill="#f4f4f5" font-family="sans-serif" font-size="14" font-weight="800" letter-spacing="1.4">EX MACHINA</text>
+                    </svg>
+                  </div>
+                  <div class="poster-caption">Ex Machina</div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="pairing">
+      <div class="wrap split-feature">
+        <div class="split-copy">
+          <h2>Sign in with your phone, not a TV remote.</h2>
+          <p>
+            Typing email addresses and long passwords with D-pad arrows is painful. DriveVue splits sign-in across two apps: open the Companion app on your Android phone, approve Google Drive access, and scan the QR code on your television.
+          </p>
+          <p>
+            Your credentials are encrypted with an ephemeral session key over your local Wi-Fi network and stored inside Android Keystore on the TV. Nothing ever touches an external DriveVue server.
+          </p>
+        </div>
+
+        <div class="split-visual">
+          <div class="pair-box">
+            <div>
+              <span class="pair-pin-label">Fallback Pairing PIN</span>
+              <div class="pair-pin">482 910</div>
+              <p class="pair-note">Expires after 5 minutes. Access tokens never appear inside the QR URI or logs.</p>
+            </div>
+            <div class="qr-frame">
+              <canvas id="pairing-qr-canvas" width="126" height="126" aria-label="Sample pairing QR graphic"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="library">
+      <div class="wrap split-feature reverse">
+        <div class="split-copy">
+          <h2>Messy filenames turn into clean rows.</h2>
+          <p>
+            DriveVue scans both My Drive and Shared Drives for video files, strips resolution and codec tags from filenames, and matches titles against TMDB automatically.
+          </p>
+          <p>
+            If a file matches the wrong release, open the movie screen and use Fix Match to pick the exact title with your remote. Your library, genres, posters, and resume timestamps stay cached locally so browsing still works even when Wi-Fi goes out.
+          </p>
+        </div>
+
+        <div class="split-visual">
+          <div class="parse-box">
+            <div class="raw-filename">Dune.2021.1080p.BluRay.x265.mkv</div>
+            <div class="parsed-result">
               <div>
-                <div class="progress-track" style="margin-bottom:8px;"><div class="progress-fill" style="width:58%"></div></div>
-                <div style="display:flex; justify-content:space-between; font-size:0.78rem; color:var(--text-muted); margin-bottom:12px;">
-                  <span>1:38:12</span>
-                  <span>2:49:00</span>
-                </div>
-                <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                  <span class="badge">-10s</span>
-                  <span class="btn btn-primary btn-sm">Pause</span>
-                  <span class="badge">+10s</span>
-                  <span class="badge">Audio (English AC-3 5.1)</span>
-                  <span class="badge">Subtitles (SRT)</span>
-                  <span class="badge">1.0x</span>
-                </div>
+                <strong>Dune (2021)</strong>
+                <span>Sci-Fi • Adventure • 2h 35m</span>
               </div>
-            </div>
-
-            <!-- Panel 4: QR Pairing -->
-            <div class="tv-panel" data-tv-panel="pairing">
-              <div class="tv-topbar">
-                <strong>Encrypted LAN Pairing</strong>
-                <span class="badge">5-min TTL · Nonce Protected</span>
-              </div>
-              <div class="pair-grid">
-                <div>
-                  <h3 style="margin:0 0 8px;">Authorize on Phone, Stream on TV</h3>
-                  <p style="margin:0 0 12px; font-size:0.84rem; color:var(--text-secondary);">
-                    No typing passwords on your TV remote. Sign in via Google OAuth PKCE on DriveVue Companion, scan the local QR or enter the 6-digit PIN, and transfer tokens encrypted with AES-256-GCM + HMAC-SHA256.
-                  </p>
-                  <span class="badge badge-gold">PIN: 482 910</span>
-                </div>
-                <div class="qr-mock" aria-hidden="true">
-                  <div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell empty"></div><div class="qr-cell"></div><div class="qr-cell"></div>
-                  <div class="qr-cell"></div><div class="qr-cell empty"></div><div class="qr-cell"></div><div class="qr-cell empty"></div><div class="qr-cell"></div>
-                  <div class="qr-cell empty"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell empty"></div>
-                  <div class="qr-cell"></div><div class="qr-cell empty"></div><div class="qr-cell"></div><div class="qr-cell empty"></div><div class="qr-cell"></div>
-                  <div class="qr-cell"></div><div class="qr-cell"></div><div class="qr-cell empty"></div><div class="qr-cell"></div><div class="qr-cell"></div>
-                </div>
+              <div class="tag-list">
+                <span class="tag">1080p</span>
+                <span class="tag">MKV</span>
+                <span class="tag">x265</span>
               </div>
             </div>
           </div>
@@ -208,146 +247,73 @@
       </div>
     </section>
 
-    <section id="features" class="section-alt">
-      <div class="container">
-        <div class="section-header">
-          <span class="pill">Built for the Living Room</span>
-          <h2>Everything you expect from modern streaming, without giving up ownership.</h2>
-          <p>Designed around Android TV D-pad ergonomics, local-first caching, and resilient Google Drive API discovery.</p>
+    <section class="band">
+      <div class="wrap pillars">
+        <div class="pillar">
+          <h3>Direct Range streaming</h3>
+          <p>
+            Streams bytes straight from Google Drive via Media3 with HTTP Range seeking, audio track selection, embedded subtitles, playback speed, and Continue Watching resume.
+          </p>
         </div>
-
-        <div class="cards-grid">
-          <article class="card">
-            <div class="card-icon">1</div>
-            <h3>My Drive &amp; Shared Drives Discovery</h3>
-            <p>Follows sequential pagination tokens up to 1,000 items per page, recovers cleanly from incomplete all-drives searches, deduplicates by file ID, and supports incremental Google Drive Changes sync.</p>
-          </article>
-
-          <article class="card">
-            <div class="card-icon">2</div>
-            <h3>Smart Filename Parsing &amp; TMDB</h3>
-            <p>Strips release tags, codecs, and resolutions to match titles and years cleanly against TMDB with confidence scoring, manual <em>Fix Match</em> corrections, and cached Coil 3 artwork.</p>
-          </article>
-
-          <article class="card">
-            <div class="card-icon">3</div>
-            <h3>Media3 Byte-Range Playback</h3>
-            <p>Streams authenticated bytes directly from Google Drive using HTTP <code>Range</code> requests with audio/subtitle track selection, playback speed controls, and Continue Watching resume.</p>
-          </article>
-
-          <article class="card">
-            <div class="card-icon">4</div>
-            <h3>WorkManager &amp; Offline Browsing</h3>
-            <p>Caches your library, genres, watch progress, and posters locally in Room v4. Browse your entire catalog, genres, and resume history offline with clear Wi-Fi status awareness.</p>
-          </article>
-
-          <article class="card">
-            <div class="card-icon">5</div>
-            <h3>D-Pad First TV Navigation</h3>
-            <p>Purpose-built Compose TV focus rings, scale animations, hero carousel, search with genre pills, empty-library guidance, and one-step account disconnect confirmation.</p>
-          </article>
-
-          <article class="card">
-            <div class="card-icon">6</div>
-            <h3>Hardware Honest Playback</h3>
-            <p>Supports MP4, MKV, and device-supported AVI containers without fake codec promises—translating decoder or Drive network errors into clear, actionable guidance.</p>
-          </article>
+        <div class="pillar">
+          <h3>Read-only Drive permission</h3>
+          <p>
+            Requests only Google's <code>drive.readonly</code> scope. DriveVue never uploads, renames, shares, or deletes files in your Drive, and you can disconnect in one click from Settings.
+          </p>
+        </div>
+        <div class="pillar">
+          <h3>Stays usable offline</h3>
+          <p>
+            Background sync updates incremental changes while connected, and cached movie rows, genres, posters, and watch history stay browsable without an internet connection.
+          </p>
         </div>
       </div>
     </section>
 
-    <section id="how-it-works">
-      <div class="container">
-        <div class="section-header">
-          <span class="pill">Phone-to-TV Flow</span>
-          <h2>Up and streaming in four simple steps.</h2>
-          <p>Zero server accounts, zero passwords typed with a TV D-pad, and zero unencrypted tokens in QR codes.</p>
-        </div>
-
-        <div class="flow-steps">
-          <div class="step-card">
-            <span class="step-num">1</span>
-            <h3>Launch DriveVue TV</h3>
-            <p>TV checks Android Keystore for an existing session or launches an ephemeral LAN pairing broker displaying a 5-minute QR code and 6-digit PIN.</p>
-          </div>
-          <div class="step-card">
-            <span class="step-num">2</span>
-            <h3>Sign In on Companion</h3>
-            <p>Authenticate on your phone with Google OAuth 2.0 + PKCE (<code>drive.readonly</code>) and scan the TV QR over local Wi-Fi.</p>
-          </div>
-          <div class="step-card">
-            <span class="step-num">3</span>
-            <h3>Encrypted Handoff</h3>
-            <p>Companion encrypts your token bundle with AES-256-GCM + HMAC-SHA256 using an ephemeral session key and one-time nonce replay check.</p>
-          </div>
-          <div class="step-card">
-            <span class="step-num">4</span>
-            <h3>Browse &amp; Stream</h3>
-            <p>DriveVue indexes your Drive videos, fetches TMDB artwork, caches rows in Room, and streams via Media3 straight from Google Drive.</p>
-          </div>
+    <section class="band" id="faq">
+      <div class="wrap faq-wrap">
+        <h2>Common questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Do I need to keep a computer running as a media server?</summary>
+            <p>No. Unlike Plex or Jellyfin, your Android TV talks directly to Google Drive API v3 and TMDB. Nothing needs to run on a PC, NAS, or VPS.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can DriveVue modify or delete my Google Drive files?</summary>
+            <p>No. It only requests the read-only Drive scope (<code>drive.readonly</code>) to list videos and stream media bytes.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Which video containers are supported?</summary>
+            <p>DriveVue handles MP4, MKV, and device-supported AVI containers. Actual video and audio codec playback depends on the decoders supported by your Android TV hardware.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What happens when I disconnect my Google account?</summary>
+            <p>Disconnecting from Settings revokes your OAuth token with Google, stops scheduled background sync, and clears local credentials, movie cache, and watch progress from the TV.</p>
+          </details>
         </div>
       </div>
     </section>
 
-    <section id="security" class="section-alt">
-      <div class="container security-grid">
-        <div class="card">
-          <span class="pill" style="width:fit-content;">Security Architecture</span>
-          <h2>Zero backend means zero third-party custody of your files.</h2>
-          <p>DriveVue treats your OAuth credentials and personal media library as strictly yours:</p>
-          <ul class="checklist">
-            <li><span class="check-dot">✓</span><span><strong>Strict HTTPS &amp; Host Pinning:</strong> Drive Bearer tokens attach only to <code>https://www.googleapis.com/drive/v3/</code> and never leak in QR codes, URLs, or logs.</span></li>
-            <li><span class="check-dot">✓</span><span><strong>Hardware-Backed Storage:</strong> Tokens live encrypted on-device with AES-256-GCM keys managed by Android Keystore.</span></li>
-            <li><span class="check-dot">✓</span><span><strong>Replay &amp; Tamper Defense:</strong> LAN pairing enforces <code>sessionId</code> AAD binding, HMAC verification, 5-minute TTL, and nonce tracking.</span></li>
-            <li><span class="check-dot">✓</span><span><strong>Instant Revocation:</strong> Disconnecting revokes tokens with Google, cancels WorkManager sync, and wipes Room cache + Keystore keys.</span></li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <span class="pill" style="width:fit-content;">Google OAuth Verification Ready</span>
-          <h2>Transparent limited-use compliance.</h2>
-          <p>Why DriveVue uses <code>https://www.googleapis.com/auth/drive.readonly</code>:</p>
-          <ul class="checklist">
-            <li><span class="check-dot">✓</span><span><strong>No Write Scope:</strong> DriveVue never creates, edits, renames, or deletes any file in your Google Drive.</span></li>
-            <li><span class="check-dot">✓</span><span><strong>Existing Library Discovery:</strong> Required so users can browse personal video folders and Shared Drives uploaded outside the app.</span></li>
-            <li><span class="check-dot">✓</span><span><strong>Public Privacy &amp; Terms:</strong> Dedicated <a href="privacy.html" style="text-decoration:underline; color:#fff;">Privacy Policy</a> and <a href="terms.html" style="text-decoration:underline; color:#fff;">Terms</a> hosted directly for Google Cloud verification.</span></li>
-            <li><span class="check-dot">✓</span><span><strong>TMDB Attribution:</strong> This product uses the TMDB API but is not endorsed or certified by TMDB.</span></li>
-          </ul>
-        </div>
+    <section class="wrap closing">
+      <div>
+        <h2>Open source and self-hosted by design.</h2>
+        <p>Inspect the Android TV and Companion source code or review the privacy policy.</p>
       </div>
-    </section>
-
-    <section id="architecture">
-      <div class="container">
-        <div class="section-header">
-          <span class="pill">Multi-Module Kotlin Stack</span>
-          <h2>Engineered cleanly across 13 Gradle modules.</h2>
-          <p>Built with modern Android libraries, R8 release minification, and 125 automated unit, Room migration, security, and Compose UI tests.</p>
-        </div>
-
-        <div class="stack-grid">
-          <div class="stack-item"><small>UI Framework</small><strong>Jetpack Compose for TV</strong></div>
-          <div class="stack-item"><small>Playback Engine</small><strong>AndroidX Media3 (OkHttp)</strong></div>
-          <div class="stack-item"><small>Storage &amp; Sync</small><strong>Room v4 + WorkManager</strong></div>
-          <div class="stack-item"><small>Networking</small><strong>Retrofit + OkHttp + Gson</strong></div>
-          <div class="stack-item"><small>Security</small><strong>Android Keystore AES-GCM</strong></div>
-          <div class="stack-item"><small>Authentication</small><strong>Google OAuth 2.0 + PKCE</strong></div>
-          <div class="stack-item"><small>Metadata &amp; Artwork</small><strong>TMDB API v3 + Coil 3</strong></div>
-          <div class="stack-item"><small>Pairing Transport</small><strong>ZXing QR + LAN Broker</strong></div>
-        </div>
+      <div class="hero-actions">
+        <a href="https://github.com/Ganeshkatam/driveVue" target="_blank" rel="noopener noreferrer" class="btn btn-accent">View on GitHub</a>
+        <a href="privacy.html" class="btn btn-ghost">Privacy Policy</a>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
+  <footer class="footer">
+    <div class="wrap footer-row">
       <div>
-        <strong>DRIVE<span class="brand-accent">VUE</span></strong> · Serverless Personal Cloud Cinema for Android TV.
-        <div style="margin-top:4px;">This product uses the TMDB API but is not endorsed or certified by TMDB.</div>
+        DriveVue · Built for Android TV. Uses the TMDB API (not endorsed or certified by TMDB).
       </div>
       <div class="footer-links">
         <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms of Use</a>
+        <a href="terms.html">Terms</a>
         <a href="https://github.com/Ganeshkatam/driveVue" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </div>
