@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Terms of Use — DriveVue</title>
   <meta name="description" content="Terms of Use for DriveVue Android TV and Companion." />
+  <link rel="canonical" href="https://drivevue-website.vercel.app/terms.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Terms of Use — DriveVue" />
+  <meta property="og:description" content="Terms of Use for DriveVue Android TV and Companion." />
+  <meta property="og:url" content="https://drivevue-website.vercel.app/terms.html" />
+  <meta property="og:image" content="https://drivevue-website.vercel.app/assets/og-card.svg" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,25 +18,26 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a href="index.html" class="wordmark">
         <img src="assets/favicon.svg" alt="" class="wordmark-mark" />
         <span>DriveVue</span>
       </a>
-      <nav class="nav" data-nav>
+      <nav class="nav" id="primary-nav" data-nav aria-label="Primary">
         <a href="index.html">Home</a>
         <a href="privacy.html">Privacy</a>
         <a href="terms.html" class="active">Terms</a>
       </nav>
       <div class="nav-right">
-        <a href="https://github.com/Ganeshkatam/driveVue" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-compact">Source on GitHub</a>
-        <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false">Menu</button>
+        <a href="https://github.com/Ganeshkatam/driveVue" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Source on GitHub</a>
+        <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="primary-nav">Menu</button>
       </div>
     </div>
   </header>
 
-  <main class="doc-shell">
+  <main id="main-content" class="doc-shell">
     <div class="wrap">
       <article class="doc-article">
         <span class="doc-date">Updated December 11, 2026</span>

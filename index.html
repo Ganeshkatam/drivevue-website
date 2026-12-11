@@ -5,13 +5,43 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DriveVue — Watch Your Google Drive Movies on Android TV</title>
   <meta name="description" content="Connect your Google Drive library to Android TV with read-only OAuth, automatic movie posters, subtitle support, and offline browsing." />
+  <link rel="canonical" href="https://drivevue-website.vercel.app/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="DriveVue" />
+  <meta property="og:title" content="DriveVue — Watch Your Google Drive Movies on Android TV" />
+  <meta property="og:description" content="Pair your TV via your Android phone, turn raw Drive filenames into poster shelves with TMDB, and stream directly via Media3 with offline metadata browsing." />
+  <meta property="og:url" content="https://drivevue-website.vercel.app/" />
+  <meta property="og:image" content="https://drivevue-website.vercel.app/assets/og-card.svg" />
+  <meta property="og:image:alt" content="DriveVue Android TV and Google Drive media player preview card" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DriveVue — Watch Your Google Drive Movies on Android TV" />
+  <meta name="twitter:description" content="Read-only Google Drive OAuth, local phone QR pairing, TMDB metadata matching, and direct Media3 playback on Android TV." />
+  <meta name="twitter:image" content="https://drivevue-website.vercel.app/assets/og-card.svg" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "DriveVue",
+    "operatingSystem": "Android TV, Android",
+    "applicationCategory": "MultimediaApplication",
+    "description": "Serverless Bring-Your-Own-Storage Android TV and phone companion client for streaming personal Google Drive video libraries with TMDB metadata and offline caching.",
+    "url": "https://drivevue-website.vercel.app/",
+    "codeRepository": "https://github.com/Ganeshkatam/driveVue",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a href="index.html" class="wordmark" aria-label="DriveVue">
@@ -19,7 +49,7 @@
         <span>DriveVue</span>
       </a>
 
-      <nav class="nav" data-nav>
+      <nav class="nav" id="primary-nav" data-nav aria-label="Primary">
         <a href="#filenames">Filenames</a>
         <a href="#pairing">Phone Pairing</a>
         <a href="#player">Playback</a>
@@ -29,12 +59,12 @@
 
       <div class="nav-right">
         <a href="https://github.com/Ganeshkatam/driveVue" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">GitHub</a>
-        <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false">Menu</button>
+        <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="primary-nav">Menu</button>
       </div>
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <!-- 1. Asymmetric Cinema Hero -->
     <section class="hero-cinema">
       <div class="wrap hero-layout">
@@ -45,7 +75,8 @@
             No media server running on a spare PC. Pair your TV using your phone, browse clean posters instead of folder names, and stream straight from Google Drive.
           </p>
           <div class="hero-cta-row">
-            <a href="https://github.com/Ganeshkatam/driveVue" target="_blank" rel="noopener noreferrer" class="btn btn-crimson">Source on GitHub</a>
+            <a href="https://github.com/Ganeshkatam/driveVue/releases" target="_blank" rel="noopener noreferrer" class="btn btn-crimson">Releases &amp; APK</a>
+            <a href="https://github.com/Ganeshkatam/driveVue" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Source on GitHub</a>
             <a href="#pairing" class="btn btn-outline">See Phone Setup</a>
           </div>
         </div>
@@ -77,7 +108,7 @@
                   <span>Pick a film</span>
                 </div>
                 <div class="tv-posters">
-                  <button type="button" class="poster-pick active" data-movie-id="dune">
+                  <button type="button" class="poster-pick active" data-movie-id="dune" aria-pressed="true">
                     <div class="poster-thumb">
                       <svg viewBox="0 0 160 240" aria-hidden="true">
                         <defs><linearGradient id="hd" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c2632d" /><stop offset="100%" stop-color="#0b090a" /></linearGradient></defs>
@@ -91,7 +122,7 @@
                     <div class="poster-name">Dune</div>
                   </button>
 
-                  <button type="button" class="poster-pick" data-movie-id="arrival">
+                  <button type="button" class="poster-pick" data-movie-id="arrival" aria-pressed="false">
                     <div class="poster-thumb">
                       <svg viewBox="0 0 160 240" aria-hidden="true">
                         <defs><linearGradient id="ha" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4e627a" /><stop offset="100%" stop-color="#0a0b0e" /></linearGradient></defs>
@@ -103,7 +134,7 @@
                     <div class="poster-name">Arrival</div>
                   </button>
 
-                  <button type="button" class="poster-pick" data-movie-id="blade-runner">
+                  <button type="button" class="poster-pick" data-movie-id="blade-runner" aria-pressed="false">
                     <div class="poster-thumb">
                       <svg viewBox="0 0 160 240" aria-hidden="true">
                         <defs><linearGradient id="hbr" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#b4422a" /><stop offset="100%" stop-color="#09090d" /></linearGradient></defs>
@@ -116,7 +147,7 @@
                     <div class="poster-name">Blade Runner 2049</div>
                   </button>
 
-                  <button type="button" class="poster-pick" data-movie-id="interstellar">
+                  <button type="button" class="poster-pick" data-movie-id="interstellar" aria-pressed="false">
                     <div class="poster-thumb">
                       <svg viewBox="0 0 160 240" aria-hidden="true">
                         <defs><linearGradient id="hi" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#29487a" /><stop offset="100%" stop-color="#08090d" /></linearGradient></defs>
@@ -133,6 +164,7 @@
             </div>
           </div>
           <div class="tv-stand"></div>
+          <p class="demo-caption" style="text-align: center;">Interactive UI preview — simulated TV shelf selection using sample metadata.</p>
         </div>
       </div>
     </section>
@@ -149,10 +181,10 @@
             Try typing any filename on the right, or fix an occasional mismatch straight from your remote inside Movie Details.
           </p>
           <div class="preset-row">
-            <button type="button" class="preset-btn selected" data-preset="Dune.2021.1080p.BluRay.x265.mkv">Dune (2021)</button>
-            <button type="button" class="preset-btn" data-preset="Arrival.2016.2160p.WEB-DL.HEVC.mkv">Arrival (4K)</button>
-            <button type="button" class="preset-btn" data-preset="Blade_Runner_2049_2017_1080p_H264.mp4">Blade Runner</button>
-            <button type="button" class="preset-btn" data-preset="Old.Home.Holiday.avi">Unmatched AVI</button>
+            <button type="button" class="preset-btn selected" data-preset="Dune.2021.1080p.BluRay.x265.mkv" aria-pressed="true">Dune (2021)</button>
+            <button type="button" class="preset-btn" data-preset="Arrival.2016.2160p.WEB-DL.HEVC.mkv" aria-pressed="false">Arrival (4K)</button>
+            <button type="button" class="preset-btn" data-preset="Blade_Runner_2049_2017_1080p_H264.mp4" aria-pressed="false">Blade Runner</button>
+            <button type="button" class="preset-btn" data-preset="Old.Home.Holiday.avi" aria-pressed="false">Unmatched AVI</button>
           </div>
         </div>
 
@@ -190,26 +222,29 @@
     <!-- 3. Phone Hardware + Interactive Pairing Stepper -->
     <section class="section-pairing" id="pairing">
       <div class="wrap pairing-stage">
-        <div class="phone-shell" aria-label="Phone companion interactive screen">
-          <div class="phone-notch"></div>
-          <div class="phone-screen">
-            <div>
-              <span class="phone-badge" id="phone-badge">Step 2 · Local Wi-Fi</span>
-              <h3 class="phone-card-title" id="phone-title">Scan the TV QR code</h3>
-              <p class="phone-card-body" id="phone-body">
-                Point the Companion camera at your TV screen or type the 6-digit PIN to pair over LAN.
-              </p>
-            </div>
+        <div>
+          <div class="phone-shell" aria-label="Phone companion interactive screen preview">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div>
+                <span class="phone-badge" id="phone-badge">Step 2 · Local Wi-Fi</span>
+                <h3 class="phone-card-title" id="phone-title">Scan the TV QR code</h3>
+                <p class="phone-card-body" id="phone-body">
+                  Point the Companion camera at your TV screen or type the 6-digit PIN to pair over LAN.
+                </p>
+              </div>
 
-            <div class="phone-qr-center" id="phone-qr-wrap">
-              <canvas id="phone-qr-canvas" width="132" height="132" aria-label="Pairing QR illustration"></canvas>
-            </div>
+              <div class="phone-qr-center" id="phone-qr-wrap">
+                <canvas id="phone-qr-canvas" width="132" height="132" role="img" aria-label="Scannable demo pairing QR code encoding drivevue://demo?pin=482910"></canvas>
+              </div>
 
-            <div class="phone-footer-status">
-              <span id="phone-status-left">PIN: 482 910</span>
-              <span id="phone-status-right" style="color: #9899a6;">Expires 4:58</span>
+              <div class="phone-footer-status">
+                <span id="phone-status-left">PIN: 482 910</span>
+                <span id="phone-status-right" style="color: #acadb8;">Expires 4:58</span>
+              </div>
             </div>
           </div>
+          <p class="demo-caption" style="text-align: center;">Interactive pairing preview · Demo QR encodes <code>drivevue://demo?pin=482910</code> (zero credentials).</p>
         </div>
 
         <div class="pairing-copy">
@@ -219,21 +254,21 @@
           </p>
 
           <div class="step-tabs">
-            <button type="button" class="step-tab" data-pair-step="1">
+            <button type="button" class="step-tab" data-pair-step="1" aria-pressed="false">
               <span class="step-index">01</span>
               <div>
                 <h3>Sign in via Google OAuth on Android</h3>
                 <p>Grant read-only Drive access using PKCE in Chrome Custom Tabs without entering your password on the television.</p>
               </div>
             </button>
-            <button type="button" class="step-tab active" data-pair-step="2">
+            <button type="button" class="step-tab active" data-pair-step="2" aria-pressed="true">
               <span class="step-index">02</span>
               <div>
                 <h3>Scan QR or type the 6-digit pairing PIN</h3>
                 <p>The TV opens a short-lived local Wi-Fi endpoint and shows a 5-minute challenge code containing zero tokens.</p>
               </div>
             </button>
-            <button type="button" class="step-tab" data-pair-step="3">
+            <button type="button" class="step-tab" data-pair-step="3" aria-pressed="false">
               <span class="step-index">03</span>
               <div>
                 <h3>Decrypt into Android Keystore on TV</h3>
@@ -255,7 +290,9 @@
           </p>
         </div>
 
-        <div class="player-stage">
+        <p class="demo-caption" style="margin-bottom: 14px;">Interactive UI preview — buttons simulate HUD seek, audio track, subtitle, and playback speed controls in your browser without video streaming.</p>
+
+        <div class="player-stage" aria-label="Interactive Media3 player HUD preview">
           <div class="player-canvas">
             <div class="player-top-tags">
               <strong style="color:#fff;">Dune.2021.1080p.BluRay.x265.mkv</strong>
@@ -277,17 +314,17 @@
               <div class="control-group">
                 <button type="button" class="ctrl-pill" id="seek-back">-1m</button>
                 <button type="button" class="ctrl-pill" id="seek-fwd">+1m</button>
-                <button type="button" class="ctrl-pill active" data-audio="English AC-3 5.1">English 5.1</button>
-                <button type="button" class="ctrl-pill" data-audio="Director Commentary">Commentary</button>
+                <button type="button" class="ctrl-pill active" data-audio="English AC-3 5.1" aria-pressed="true">English 5.1</button>
+                <button type="button" class="ctrl-pill" data-audio="Director Commentary" aria-pressed="false">Commentary</button>
               </div>
 
               <div class="control-group">
-                <button type="button" class="ctrl-pill" data-sub-mode="off">Sub: Off</button>
-                <button type="button" class="ctrl-pill active" data-sub-mode="en">Sub: EN</button>
-                <button type="button" class="ctrl-pill" data-sub-mode="es">Sub: ES</button>
-                <button type="button" class="ctrl-pill active" data-speed="1.0x">1.0x</button>
-                <button type="button" class="ctrl-pill" data-speed="1.25x">1.25x</button>
-                <button type="button" class="ctrl-pill" data-speed="1.5x">1.5x</button>
+                <button type="button" class="ctrl-pill" data-sub-mode="off" aria-pressed="false">Sub: Off</button>
+                <button type="button" class="ctrl-pill active" data-sub-mode="en" aria-pressed="true">Sub: EN</button>
+                <button type="button" class="ctrl-pill" data-sub-mode="es" aria-pressed="false">Sub: ES</button>
+                <button type="button" class="ctrl-pill active" data-speed="1.0x" aria-pressed="true">1.0x</button>
+                <button type="button" class="ctrl-pill" data-speed="1.25x" aria-pressed="false">1.25x</button>
+                <button type="button" class="ctrl-pill" data-speed="1.5x" aria-pressed="false">1.5x</button>
               </div>
             </div>
           </div>
@@ -305,24 +342,24 @@
 
         <div class="ledger-table">
           <div class="ledger-row">
-            <div class="ledger-key">Google Drive Library</div>
-            <div class="ledger-scope"><code>drive.readonly</code></div>
-            <div class="ledger-desc">Reads video file lists across My Drive and Shared Drives and fetches byte ranges directly to Media3. Never creates, renames, or deletes files.</div>
+            <div class="ledger-key">Google Drive &amp; Identity</div>
+            <div class="ledger-scope"><code>drive.readonly · profile</code></div>
+            <div class="ledger-desc">Reads video file lists across My Drive and Shared Drives and streams byte ranges directly to Media3; requests basic profile info only to show your paired email in Settings.</div>
           </div>
           <div class="ledger-row">
             <div class="ledger-key">TMDB Artwork &amp; Genres</div>
             <div class="ledger-scope"><code>Title + Year only</code></div>
-            <div class="ledger-desc">Queries public movie metadata using cleaned titles. Google email addresses, Drive file IDs, and OAuth tokens are never sent to TMDB.</div>
+            <div class="ledger-desc">Calls TMDB's search API using cleaned titles and optional release years over HTTPS. Google account info, Drive file IDs, and OAuth tokens are never attached to TMDB requests.</div>
           </div>
           <div class="ledger-row">
             <div class="ledger-key">Credentials &amp; Watch Cache</div>
             <div class="ledger-scope"><code>Android TV only</code></div>
-            <div class="ledger-desc">Tokens are encrypted with Android Keystore AES-256-GCM; library metadata and resume timestamps remain in local SQLite for offline browsing.</div>
+            <div class="ledger-desc">OAuth tokens are stored via Android Keystore AES-256-GCM encryption; video lists, matched posters, and playback resume checkpoints live in local Room SQLite for offline browsing.</div>
           </div>
           <div class="ledger-row">
-            <div class="ledger-key">DriveVue Backend Servers</div>
-            <div class="ledger-scope"><code>None operated</code></div>
-            <div class="ledger-desc">There is no central DriveVue server, relay, analytics tracker, or user account database. Disconnecting revokes your Google token and wipes local TV data.</div>
+            <div class="ledger-key">DriveVue Source &amp; Architecture</div>
+            <div class="ledger-scope"><code>No DriveVue backend</code></div>
+            <div class="ledger-desc">Designed with no application-owned server, ad SDK, or analytics tracker in the open-source Android repository. Disconnecting in TV Settings triggers token revocation, cancels sync, and clears local stores.</div>
           </div>
         </div>
       </div>
@@ -370,6 +407,8 @@
     </div>
   </footer>
 
+  <script src="parser.js"></script>
+  <script src="qr.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

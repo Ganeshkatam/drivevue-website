@@ -56,84 +56,51 @@ const PAIRING_STEPS = {
   }
 };
 
-function drawQrGraphic(canvas) {
-  if (!canvas || !canvas.getContext) return;
+const DEMO_PAIRING_PAYLOAD = "drivevue://demo?pin=482910";
+
+function renderDemoQrCanvas(canvas, payload) {
+  if (!canvas || !canvas.getContext || !window.DriveVueQr) return;
+  const matrix = window.DriveVueQr.buildQrMatrix(payload);
   const ctx = canvas.getContext("2d");
-  const cells = 21;
+  const modules = matrix.length;
+  const quietZone = 2;
+  const totalUnits = modules + quietZone * 2;
   const size = canvas.width;
-  const cell = size / cells;
+  const unit = size / totalUnits;
 
   ctx.fillStyle = "#ffffff";
   ctx.fillRect(0, 0, size, size);
   ctx.fillStyle = "#09090d";
 
-  const drawFinder = (ox, oy) => {
-    for (let y = 0; y < 7; y++) {
-      for (let x = 0; x < 7; x++) {
-        const outer = x === 0 || x === 6 || y === 0 || y === 6;
-        const inner = x >= 2 && x <= 4 && y >= 2 && y <= 4;
-        if (outer || inner) {
-          ctx.fillRect((ox + x) * cell, (oy + y) * cell, Math.ceil(cell), Math.ceil(cell));
-        }
-      }
-    }
-  };
-
-  drawFinder(0, 0);
-  drawFinder(cells - 7, 0);
-  drawFinder(0, cells - 7);
-
-  let seed = 482910;
-  for (let y = 0; y < cells; y++) {
-    for (let x = 0; x < cells; x++) {
-      const topLeft = x < 8 && y < 8;
-      const topRight = x >= cells - 8 && y < 8;
-      const bottomLeft = x < 8 && y >= cells - 8;
-      if (topLeft || topRight || bottomLeft) continue;
-
-      seed = (seed * 1664525 + 1013904223) >>> 0;
-      if (x === 6 || y === 6 ? (x + y) % 2 === 0 : (seed & 3) > 1) {
-        ctx.fillRect(x * cell, y * cell, Math.ceil(cell), Math.ceil(cell));
+  for (let r = 0; r < modules; r++) {
+    for (let c = 0; c < modules; c++) {
+      if (matrix[r][c] === 1) {
+        const x = Math.floor((c + quietZone) * unit);
+        const y = Math.floor((r + quietZone) * unit);
+        const w = Math.ceil((c + quietZone + 1) * unit) - x;
+        const h = Math.ceil((r + quietZone + 1) * unit) - y;
+        ctx.fillRect(x, y, w, h);
       }
     }
   }
 }
 
-function parseMediaFilename(raw) {
-  const input = (raw || "").trim();
-  if (!input) {
+function formatParsedForUi(raw) {
+  const parser = window.DriveVueParser;
+  if (!parser || typeof parser.parseMediaFilename !== "function") {
     return { title: "—", year: "—", format: "—", codec: "—" };
   }
-
-  const extMatch = input.match(/\.([a-z0-9]{2,5})$/i);
-  const container = extMatch ? extMatch[1].toUpperCase() : "Video";
-  const base = extMatch ? input.slice(0, -extMatch[0].length) : input;
-
-  const spaced = base.replace(/[._]/g, " ");
-  const resMatch = spaced.match(/\b(2160p|4K|UHD|1080p|720p|480p)\b/i);
-  const codecMatch = spaced.match(/\b(x265|HEVC|H\.?265|x264|H\.?264|AV1|XviD)\b/i);
-
-  const years = [...spaced.matchAll(/\b(19\d{2}|20[0-3]\d)\b/g)];
-  const yearMatch = years.length > 0 ? years[years.length - 1] : null;
-
-  let clean = spaced
-    .replace(/\[[^\]]*\]|\([^)]*\)/g, " ");
-
-  if (yearMatch) {
-    clean = clean.slice(0, yearMatch.index);
-  } else {
-    const firstTag = clean.search(/\b(2160p|4K|UHD|1080p|720p|BluRay|WEB-DL|WEBRip|HDRip|x265|x264|HEVC|AAC|DTS|AC3)\b/i);
-    if (firstTag > 0) clean = clean.slice(0, firstTag);
+  const parsed = parser.parseMediaFilename(raw);
+  if (!parsed.title) {
+    return { title: "—", year: "—", format: "—", codec: "—" };
   }
-
-  clean = clean.replace(/\s+/g, " ").trim();
-
-  const res = resMatch ? resMatch[1].toUpperCase().replace("2160P", "4K") : "Auto";
+  const container = parsed.container || "Video";
+  const res = parsed.resolution || "Auto";
   return {
-    title: clean || base,
-    year: yearMatch ? yearMatch[1] : "Search without year",
+    title: parsed.title,
+    year: parsed.year !== null ? String(parsed.year) : "Search without year",
     format: `${container} · ${res}`,
-    codec: codecMatch ? codecMatch[1].toUpperCase() : "Standard"
+    codec: parsed.codecHint || "Standard"
   };
 }
 
@@ -147,13 +114,34 @@ function formatSecs(sec) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  // Mobile nav
+  // Mobile nav with accessible keyboard/focus management
   const menuBtn = document.querySelector("[data-menu-toggle]");
   const nav = document.querySelector("[data-nav]");
   if (menuBtn && nav) {
+    const closeMenu = (restoreFocus) => {
+      if (!nav.classList.contains("open")) return;
+      nav.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      if (restoreFocus) menuBtn.focus();
+    };
+
     menuBtn.addEventListener("click", () => {
       const open = nav.classList.toggle("open");
       menuBtn.setAttribute("aria-expanded", String(open));
+      if (open) {
+        const firstLink = nav.querySelector("a");
+        if (firstLink) firstLink.focus();
+      }
+    });
+
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => closeMenu(false));
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && nav.classList.contains("open")) {
+        closeMenu(true);
+      }
     });
   }
 
@@ -169,12 +157,18 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => {
       const movie = HERO_MOVIES[btn.getAttribute("data-movie-id")];
       if (!movie || !stage) return;
-      posterBtns.forEach((b) => b.classList.toggle("active", b === btn));
+      posterBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
       stage.style.background = movie.bg;
       if (titleEl) titleEl.textContent = movie.title;
       if (summaryEl) summaryEl.textContent = movie.summary;
       if (ctaEl) ctaEl.textContent = movie.cta;
-      if (specsEl) specsEl.innerHTML = movie.specs.map((s) => `<span>${s}</span>`).join(" · ");
+      if (specsEl) {
+        specsEl.textContent = movie.specs.join(" · ");
+      }
     });
   });
 
@@ -187,7 +181,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const presetBtns = document.querySelectorAll("[data-preset]");
 
   const renderParsed = (val) => {
-    const parsed = parseMediaFilename(val);
+    const parsed = formatParsedForUi(val);
     if (outTitle) outTitle.textContent = parsed.title;
     if (outYear) outYear.textContent = parsed.year;
     if (outFormat) outFormat.textContent = parsed.format;
@@ -197,7 +191,11 @@ document.addEventListener("DOMContentLoaded", () => {
   if (filenameInput) {
     renderParsed(filenameInput.value);
     filenameInput.addEventListener("input", () => {
-      presetBtns.forEach((b) => b.classList.toggle("selected", b.getAttribute("data-preset") === filenameInput.value));
+      presetBtns.forEach((b) => {
+        const match = b.getAttribute("data-preset") === filenameInput.value;
+        b.classList.toggle("selected", match);
+        b.setAttribute("aria-pressed", String(match));
+      });
       renderParsed(filenameInput.value);
     });
   }
@@ -207,14 +205,18 @@ document.addEventListener("DOMContentLoaded", () => {
       const val = btn.getAttribute("data-preset");
       if (!filenameInput || !val) return;
       filenameInput.value = val;
-      presetBtns.forEach((b) => b.classList.toggle("selected", b === btn));
+      presetBtns.forEach((b) => {
+        const match = b === btn;
+        b.classList.toggle("selected", match);
+        b.setAttribute("aria-pressed", String(match));
+      });
       renderParsed(val);
     });
   });
 
-  // Pairing stage step switcher
+  // Pairing stage step switcher + genuine demo QR canvas
   const qrCanvas = document.getElementById("phone-qr-canvas");
-  drawQrGraphic(qrCanvas);
+  renderDemoQrCanvas(qrCanvas, DEMO_PAIRING_PAYLOAD);
 
   const stepTabs = document.querySelectorAll("[data-pair-step]");
   const phoneBadge = document.getElementById("phone-badge");
@@ -228,7 +230,11 @@ document.addEventListener("DOMContentLoaded", () => {
     tab.addEventListener("click", () => {
       const data = PAIRING_STEPS[tab.getAttribute("data-pair-step")];
       if (!data) return;
-      stepTabs.forEach((t) => t.classList.toggle("active", t === tab));
+      stepTabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle("active", active);
+        t.setAttribute("aria-pressed", String(active));
+      });
       if (phoneBadge) phoneBadge.textContent = data.badge;
       if (phoneTitle) phoneTitle.textContent = data.title;
       if (phoneBody) phoneBody.textContent = data.body;
@@ -238,7 +244,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Crimson section: interactive Media3 HUD controls
+  // Crimson section: interactive Media3 HUD preview controls
   let posSec = 2530;
   const totalSec = 9300;
   const timeEl = document.getElementById("player-time");
@@ -266,7 +272,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelectorAll("[data-sub-mode]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll("[data-sub-mode]").forEach((b) => b.classList.toggle("active", b === btn));
+      document.querySelectorAll("[data-sub-mode]").forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
       const mode = btn.getAttribute("data-sub-mode");
       if (!subPreview) return;
       if (mode === "off") {
@@ -283,7 +293,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelectorAll("[data-speed]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll("[data-speed]").forEach((b) => b.classList.toggle("active", b === btn));
+      document.querySelectorAll("[data-speed]").forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
       speedLabel = btn.getAttribute("data-speed") || "1.0x";
       updateHud();
     });
@@ -291,7 +305,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelectorAll("[data-audio]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll("[data-audio]").forEach((b) => b.classList.toggle("active", b === btn));
+      document.querySelectorAll("[data-audio]").forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
       audioLabel = btn.getAttribute("data-audio") || "English AC-3 5.1";
       updateHud();
     });

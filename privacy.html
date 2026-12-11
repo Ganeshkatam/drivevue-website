@@ -4,7 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — DriveVue</title>
-  <meta name="description" content="How DriveVue accesses Google Drive read-only data, TMDB metadata, and stores local device cache." />
+  <meta name="description" content="How the open-source DriveVue Android TV client handles Google OAuth, read-only Drive scanning, TMDB metadata lookups, and on-device data deletion." />
+  <link rel="canonical" href="https://drivevue-website.vercel.app/privacy.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Privacy Policy — DriveVue" />
+  <meta property="og:description" content="Client-side privacy design for DriveVue Android TV and Companion." />
+  <meta property="og:url" content="https://drivevue-website.vercel.app/privacy.html" />
+  <meta property="og:image" content="https://drivevue-website.vercel.app/assets/og-card.svg" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,59 +18,65 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a href="index.html" class="wordmark">
         <img src="assets/favicon.svg" alt="" class="wordmark-mark" />
         <span>DriveVue</span>
       </a>
-      <nav class="nav" data-nav>
+      <nav class="nav" id="primary-nav" data-nav aria-label="Primary">
         <a href="index.html">Home</a>
         <a href="privacy.html" class="active">Privacy</a>
         <a href="terms.html">Terms</a>
       </nav>
       <div class="nav-right">
-        <a href="https://github.com/Ganeshkatam/driveVue" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-compact">Source on GitHub</a>
-        <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false">Menu</button>
+        <a href="https://github.com/Ganeshkatam/driveVue" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Source on GitHub</a>
+        <button type="button" class="menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="primary-nav">Menu</button>
       </div>
     </div>
   </header>
 
-  <main class="doc-shell">
+  <main id="main-content" class="doc-shell">
     <div class="wrap">
       <article class="doc-article">
         <span class="doc-date">Updated December 11, 2026</span>
         <h1>Privacy Policy</h1>
         <p>
-          DriveVue is a personal media client for Android TV (<code>com.drivevue.tv</code>) and Android phone companion (<code>com.drivevue.companion</code>). We do not run any backend server, analytics service, ad SDK, or database for DriveVue. All data stays between your own devices and the third-party APIs you authorize.
+          DriveVue is an open-source client for Android TV (<code>com.drivevue.tv</code>) and Android phone companion (<code>com.drivevue.companion</code>). Based on the application dependency configuration and source code in <a href="https://github.com/Ganeshkatam/driveVue" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">github.com/Ganeshkatam/driveVue</a>, DriveVue operates without an application-owned backend server, analytics SDK, or ad network; traffic flows directly from your devices to the Google and TMDB services described below.
         </p>
 
         <h2>1. Google Account &amp; Drive Access</h2>
         <ul>
-          <li>DriveVue requests Google's read-only Drive scope (<code>https://www.googleapis.com/auth/drive.readonly</code>) plus basic profile info (account ID, email, and display name) shown inside pairing and Settings.</li>
-          <li>This permission is used strictly on-device to list video files across your Drive and stream video bytes to your TV player.</li>
-          <li>DriveVue never requests write access and never modifies, renames, shares, or deletes any file in your Google Drive.</li>
+          <li>DriveVue requests Google OAuth with PKCE (<code>S256</code>) for read-only Drive access (<code>https://www.googleapis.com/auth/drive.readonly</code>) plus <code>openid</code>, <code>email</code>, and <code>profile</code> scopes to identify the paired account inside Companion and TV Settings.</li>
+          <li>The Drive auth interceptor attaches bearer credentials only to HTTPS requests targeting <code>www.googleapis.com/drive/v3/</code> to list video metadata and stream byte ranges directly to Media3.</li>
+          <li>DriveVue never requests Drive write scopes and never modifies, renames, shares, or deletes files in your Google Drive.</li>
         </ul>
 
         <h2>2. Movie Metadata Lookup (TMDB)</h2>
         <ul>
-          <li>Cleaned movie titles and optional release years parsed from video filenames (such as <code>Dune</code> and <code>2021</code>) are sent directly to The Movie Database (TMDB) API to download posters, descriptions, and genres.</li>
-          <li>Your Google email, Drive file IDs, and Google OAuth tokens are never sent to TMDB.</li>
+          <li>Cleaned movie titles and optional release years parsed locally from filenames (such as <code>Dune</code> and <code>2021</code>) are sent to The Movie Database (TMDB) API (<code>api.themoviedb.org/3/</code>) over HTTPS to fetch posters, backdrops, synopses, and genres.</li>
+          <li>Your Google email address, Drive file IDs, and Google OAuth tokens are excluded from TMDB requests by dedicated client isolation.</li>
         </ul>
 
         <h2>3. Local Storage &amp; Phone Pairing</h2>
         <ul>
-          <li>OAuth tokens are encrypted on your Android TV using Android Keystore AES-256-GCM keys. Tokens are never included inside pairing QR codes or logs.</li>
-          <li>Phone-to-TV pairing sends credentials directly across your local Wi-Fi network using an ephemeral session key that expires after 5 minutes.</li>
-          <li>Discovered video lists, posters, and playback resume timestamps are stored locally on the TV so you can browse your collection offline.</li>
+          <li>OAuth tokens are encrypted on-device with AES-256-GCM backed by Android Keystore (<code>EncryptedTokenStorage</code>). Pairing QR codes contain only the local Wi-Fi endpoint and pairing session/nonce parameters—never OAuth tokens.</li>
+          <li>Phone-to-TV pairing sends encrypted payloads directly across your local Wi-Fi network using an ephemeral session that expires after 5 minutes with replay-nonce validation.</li>
+          <li>Discovered Drive file lists, matched TMDB metadata, and playback resume positions are cached locally in Room SQLite so you can browse your collection offline.</li>
         </ul>
 
         <h2>4. Data Sharing &amp; Deletion</h2>
         <p>
-          DriveVue does not sell, rent, or transfer user data to third parties. Direct HTTPS connections go only to Google OAuth, Google Drive API v3, and TMDB.
+          DriveVue does not sell, rent, or broker user data. Direct HTTPS requests from official source builds communicate only with Google OAuth, Google Drive API v3, and TMDB (network behavior of any third-party build depends on the source built or installed).
         </p>
         <p>
-          To disconnect and erase everything locally, open <strong>Settings &amp; Account → Disconnect Google Account</strong> inside DriveVue TV. That revokes the OAuth token with Google, stops background sync, removes encryption keys, and clears all cached library and playback progress data. You can also remove access anytime in your Google Account security settings.
+          To disconnect and erase locally stored data, open <strong>Settings &amp; Account → Disconnect Google Account</strong> inside DriveVue TV. This invokes token revocation with Google, cancels scheduled background WorkManager sync, and clears local Room library/progress tables and Keystore token storage. You can also revoke access anytime in your Google Account security settings.
+        </p>
+
+        <h2>5. Privacy Contact &amp; Verification</h2>
+        <p>
+          You can inspect network interceptors, token storage, and OAuth security tests directly in the <a href="https://github.com/Ganeshkatam/driveVue" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">DriveVue GitHub repository</a>. For privacy questions, security disclosures, or data-handling inquiries, open an issue or contact maintainer <strong>@Ganeshkatam</strong> via <a href="https://github.com/Ganeshkatam/driveVue/issues" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">github.com/Ganeshkatam/driveVue/issues</a>.
         </p>
       </article>
     </div>
